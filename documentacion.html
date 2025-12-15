@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Smart Trash</title>
+    <link rel="icon" href="logPA.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f9f4; font-family: 'Poppins', sans-serif; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* HEADER COLOR ACTUALIZADO */
+        .header { 
+            background: linear-gradient(90deg, #1B5E20, #004D40); 
+            padding: 15px 40px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .logo-text { font-size: 1.5rem; font-weight: 800; color: white; letter-spacing: 1px; }
+
+        .hero { text-align: center; padding: 40px 20px; background: #fff; margin: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .hero h1 { color: #1B5E20; margin-bottom: 5px; font-size: 2.5rem; font-weight: 800; }
+        
+        .docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 20px 40px; max-width: 1200px; margin: 0 auto; }
+        .doc-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: all 0.2s ease; display: flex; flex-direction: column; border: 1px solid transparent; }
+        .doc-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(27, 94, 32, 0.15); border-color: #4CAF50; }
+        .doc-icon { background: #E8F5E9; padding: 30px; text-align: center; color: #2E7D32; font-size: 3rem; transition: 0.3s; }
+        .doc-card:hover .doc-icon { background: #1B5E20; color: white; }
+        .doc-content { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .doc-title { font-size: 1.1rem; font-weight: 700; color: #333; margin-bottom: 15px; }
+        .doc-btn { display: inline-block; padding: 10px 20px; background: #2E7D32; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.2s; }
+        .doc-btn:hover { background: #1B5E20; }
+        
+        .back-btn-container { text-align: center; padding: 40px; }
+        .back-btn { text-decoration: none; color: #1B5E20; border: 2px solid #1B5E20; padding: 10px 30px; border-radius: 50px; font-weight: 700; transition: 0.3s; }
+        .back-btn:hover { background: #1B5E20; color: white; }
+        
+        footer { margin-top: auto; background: linear-gradient(90deg, #1B5E20, #004D40); color: white; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fas fa-leaf"></i> Smart Trash</div>
+    </header>
+
+    <div class="hero">
+        <h1>Documentación</h1>
+        <p>Archivos y reportes técnicos del proyecto.</p>
+    </div>
+
+    <div class="docs-grid">
+        <div class="doc-card" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+            <div class="doc-icon"><i class="fas fa-book"></i></div>
+            <div class="doc-content">
+                <h3 class="doc-title">Investigación Larga</h3>
+                <a href="INVESTIGACIONLARGA.pdf" target="_blank" class="doc-btn">Ver PDF</a>
+            </div>
+        </div>
+        <div class="doc-card" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+            <div class="doc-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="doc-content">
+                <h3 class="doc-title">Presentación</h3>
+                <a href="SMART TRASH.pdf" target="_blank" class="doc-btn">Ver PDF</a>
+            </div>
+        </div>
+        <div class="doc-card" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+            <div class="doc-icon"><i class="fas fa-database"></i></div>
+            <div class="doc-content">
+                <h3 class="doc-title">Datos INEGI</h3>
+                <a href="paginas_8_a_12.pdf" target="_blank" class="doc-btn">Ver PDF</a>
+            </div>
+        </div>
+        <div class="doc-card" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+            <div class="doc-icon"><i class="fas fa-poll"></i></div>
+            <div class="doc-content">
+                <h3 class="doc-title">Encuestas</h3>
+                <a href="1000030784.pdf" target="_blank" class="doc-btn">Ver PDF</a>
+            </div>
+        </div>
+        <div class="doc-card" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+            <div class="doc-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="doc-content">
+                <h3 class="doc-title">Conclusiones</h3>
+                <a href="conclusiones.pdf" target="_blank" class="doc-btn">Ver PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-btn-container">
+        <a href="menu.html" class="back-btn" onmouseenter="playTone(400, 'sine')" onclick="playTone(500, 'triangle')">
+            <i class="fas fa-arrow-left"></i> Volver al Menú
+        </a>
+    </div>
+
+    <footer><p>© 2025 Smart Trash</p></footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+    </script>
+</body>
+</html>

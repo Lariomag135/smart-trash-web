@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Smart Trash</title>
+    <link rel="icon" href="logPA.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { 
+            background-color: #f4f9f4; 
+            font-family: 'Poppins', sans-serif; 
+            display: flex; flex-direction: column; min-height: 100vh; margin: 0;
+        }
+
+        /* HEADER VERDOSO AZULADO */
+        .header { 
+            background: linear-gradient(90deg, #1B5E20, #004D40); 
+            padding: 15px 40px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: white; letter-spacing: 1px; }
+        
+        .nav-link { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-link:hover { color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        /* FORM CONTAINER */
+        main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+        .form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .form-title { color: #1B5E20; font-size: 2rem; margin-bottom: 30px; font-weight: 700; }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        
+        label { display: block; margin-bottom: 8px; color: #555; font-weight: 600; font-size: 0.9rem; }
+        
+        input {
+            width: 100%; padding: 14px; border: 2px solid #eee; border-radius: 12px;
+            font-size: 1rem; transition: all 0.3s; font-family: 'Poppins', sans-serif;
+            box-sizing: border-box; /* Importante para que no se salga */
+        }
+        input:focus { outline: none; border-color: #4CAF50; background-color: #f9fff9; }
+
+        /* BOTONES PRO */
+        .btn-submit {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, #1B5E20, #2E7D32);
+            color: white; border: none; border-radius: 12px;
+            font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3); }
+
+        .btn-secondary {
+            display: inline-block; margin-top: 20px; padding: 12px 30px;
+            color: #1B5E20; text-decoration: none; font-weight: 600;
+            border: 2px solid #E8F5E9; border-radius: 50px; transition: 0.3s;
+        }
+        .btn-secondary:hover { background: #E8F5E9; }
+
+        footer { background: linear-gradient(90deg, #1B5E20, #004D40); color: white; text-align: center; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fas fa-leaf"></i> Smart Trash</div>
+        <nav>
+            <a href="menu.html" class="nav-link"><i class="fas fa-arrow-left"></i> Volver al Inicio</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h2 class="form-title">Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login-apodo">Apodo (Usuario)</label>
+                    <input type="text" id="login-apodo" required placeholder="Ingresa tu apodo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-pass">Contraseña</label>
+                    <input type="password" id="login-pass" required placeholder="********">
+                </div>
+
+                <button type="submit" class="btn-submit" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+                    Entrar <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+
+            <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                <p style="color: #777; font-size: 0.9rem;">¿No tienes una cuenta?</p>
+                <a href="registro.html" class="btn-secondary" onmouseenter="playTone(400, 'sine')">Crear Cuenta</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Smart Trash. Tecnología al servicio del planeta.</p>
+    </footer>
+
+    <script>
+        // Efectos de sonido
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // Lógica Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                apodo: document.getElementById('login-apodo').value,
+                password: document.getElementById('login-pass').value
+            };
+
+            fetch('http://localhost:3000/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.message === 'Login exitoso') {
+                    localStorage.setItem('sesion_activa', result.usuario);
+                    alert("¡Bienvenido, " + result.usuario + "!");
+                    window.location.href = "menu.html";
+                } else {
+                    alert("Error: " + result.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

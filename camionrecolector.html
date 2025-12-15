@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Camiones - Smart Trash</title>
+    <link rel="icon" href="logPA.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f4f9f4; font-family: 'Poppins', sans-serif; display: flex; flex-direction: column; min-height: 100vh; margin: 0; }
+        
+        .header { background: linear-gradient(90deg, #1B5E20, #004D40); padding: 15px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: white; letter-spacing: 1px; }
+        .nav-link { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-link:hover { color: white; }
+
+        main { flex: 1; padding: 40px 20px; display: flex; justify-content: center; }
+
+        .container {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); width: 100%; max-width: 900px;
+        }
+
+        h1 { color: #1B5E20; text-align: center; font-weight: 800; font-size: 2rem; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+
+        .form-section {
+            background: #FAFAFA; padding: 25px; border-radius: 15px; margin-bottom: 30px;
+            border: 1px solid #eee; border-left: 5px solid #2E7D32;
+            transition: 0.3s;
+        }
+        .form-section:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        h3 { color: #2E7D32; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 0.9rem; }
+        
+        input, select {
+            width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px;
+            font-size: 1rem; box-sizing: border-box; transition: 0.3s; font-family: 'Poppins', sans-serif;
+        }
+        input:focus, select:focus { outline: none; border-color: #4CAF50; background-color: #f9fff9; }
+
+        .btn-submit {
+            width: 100%; padding: 16px; background: linear-gradient(135deg, #1B5E20, #2E7D32);
+            color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: 0.3s; margin-top: 20px; box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3); }
+
+        .alert { background-color: #E8F5E9; color: #1B5E20; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #C8E6C9; display: none; text-align: center; font-weight: 600; }
+
+        footer { background: linear-gradient(90deg, #1B5E20, #004D40); color: white; text-align: center; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fas fa-leaf"></i> Smart Trash</div>
+        <nav><a href="menu.html" class="nav-link">Volver al Menú</a></nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Registro de Camiones</h1>
+            <p class="subtitle">Sistema de seguimiento de recolección de residuos</p>
+            
+            <div id="success-alert" class="alert">
+                <i class="fas fa-check-circle"></i> Registro guardado exitosamente.
+            </div>
+            
+            <form id="camion-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-truck"></i> Información del Camión</h3>
+                    <div class="form-group">
+                        <label>ID del Camión:</label>
+                        <input type="text" id="id-camion" name="id-camion" required placeholder="Ej: CTR-001">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Placa:</label>
+                            <input type="text" id="placa" name="placa" required placeholder="Ej: ABC-123">
+                        </div>
+                        <div class="form-group">
+                            <label>Modelo:</label>
+                            <input type="text" id="modelo" name="modelo" placeholder="Ej: Volvo FL 280">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-trash-alt"></i> Información del Bote Inteligente</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ID del Bote:</label>
+                            <input type="text" id="id-bote" name="id-bote" placeholder="Ej: BINT-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación:</label>
+                            <input type="text" id="ubicacion-bote" name="ubicacion-bote" placeholder="Ej: Av. Reforma 123" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cantidad Recolectada (kg):</label>
+                            <input type="number" id="cantidad-bote" name="cantidad-bote" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora:</label>
+                            <input type="time" id="hora-registro" name="hora-registro" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha:</label>
+                        <input type="date" id="fecha-bote" name="fecha-bote" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-map-marked-alt"></i> Datos de Recolección</h3>
+                    <div class="form-group">
+                        <label>Alcaldía:</label>
+                        <select id="alcaldia" name="alcaldia" required>
+                            <option value="">Seleccione una</option>
+                            <option value="alvaro-obregon">Álvaro Obregón</option>
+                            <option value="azcapotzalco">Azcapotzalco</option>
+                            <option value="coyoacan">Coyoacán</option>
+                            <option value="iztapalapa">Iztapalapa</option>
+                            <option value="xochimilco">Xochimilco</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Basura Total (kg):</label>
+                            <input type="number" id="basura-cantidad" name="basura-cantidad" min="1" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Registro:</label>
+                            <input type="date" id="fecha-registro" name="fecha-registro" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Residuo:</label>
+                        <select id="tipo-residuo" name="tipo-residuo">
+                            <option value="organicos">Orgánicos</option>
+                            <option value="inorganicos">Inorgánicos</option>
+                            <option value="reciclables">Reciclables</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Observaciones:</label>
+                        <input type="text" id="observaciones" name="observaciones" placeholder="Notas adicionales">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-user-hard-hat"></i> Operador</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="operador-nombre" name="operador-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ID Operador:</label>
+                            <input type="text" id="operador-id" name="operador-id" placeholder="OP-001">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+                    Registrar Camión <i class="fas fa-save"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer><p>© 2025 Smart Trash. Tecnología al servicio del planeta.</p></footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fecha-registro').value = today;
+            document.getElementById('fecha-bote').value = today;
+            const now = new Date();
+            const h = now.getHours().toString().padStart(2, '0');
+            const m = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('hora-registro').value = `${h}:${m}`;
+            
+            document.getElementById('id-camion').addEventListener('focus', function() {
+                if (!this.value) {
+                    const randomNum = Math.floor(Math.random() * 1000);
+                    this.value = 'CTR-' + randomNum.toString().padStart(3, '0');
+                }
+            });
+        });
+
+        document.getElementById('camion-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                id_camion: document.getElementById('id-camion').value,
+                placa: document.getElementById('placa').value,
+                modelo: document.getElementById('modelo').value,
+                id_bote: document.getElementById('id-bote').value,
+                ubicacion_bote: document.getElementById('ubicacion-bote').value,
+                cantidad_bote: document.getElementById('cantidad-bote').value,
+                hora: document.getElementById('hora-registro').value,
+                fecha_bote: document.getElementById('fecha-bote').value,
+                alcaldia: document.getElementById('alcaldia').value,
+                basura_cantidad: document.getElementById('basura-cantidad').value,
+                fecha_registro: document.getElementById('fecha-registro').value,
+                tipo_residuo: document.getElementById('tipo-residuo').value,
+                observaciones: document.getElementById('observaciones').value,
+                operador_nombre: document.getElementById('operador-nombre').value,
+                operador_id: document.getElementById('operador-id').value
+            };
+
+            fetch('http://localhost:3000/registrar-camion', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if(response.ok) {
+                    const alertBox = document.getElementById('success-alert');
+                    alertBox.style.display = "block";
+                    setTimeout(() => { alertBox.style.display = "none"; }, 3000);
+                    this.reset();
+                } else {
+                    alert("Error al guardar en la base de datos");
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

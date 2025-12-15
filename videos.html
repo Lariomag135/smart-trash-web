@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - Smart Trash</title>
+    <link rel="icon" href="logPA.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f4f9f4; font-family: 'Poppins', sans-serif; color: #333; margin: 0; padding: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* HEADER VERDOSO AZULADO */
+        .header { 
+            background: linear-gradient(90deg, #1B5E20, #004D40); /* El color que pediste */
+            padding: 15px 40px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            display: flex; 
+            justify-content: center; /* Logo centrado */
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        
+        .logo-text { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: white; /* Texto blanco para resaltar */
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero { text-align: center; padding: 40px 20px; background: rgba(255, 255, 255, 0.8); margin: 20px auto; max-width: 1000px; border-radius: 20px; }
+        .hero h1 { font-size: 3.5rem; color: #1B5E20; margin-bottom: 5px; font-weight: 800; letter-spacing: -1px; }
+        .hero p { font-size: 1.2rem; color: #555; }
+        
+        /* GRID 2x2 */
+        .videos-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1100px; margin: 0 auto; padding: 20px; }
+        @media (max-width: 768px) { .videos-container { grid-template-columns: 1fr; } .hero h1 { font-size: 2.5rem; } }
+        
+        .video-section { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .video-section:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(27, 94, 32, 0.15); }
+        
+        .video-header { background: linear-gradient(135deg, #1B5E20, #2E7D32); padding: 15px 25px; color: white; display: flex; align-items: center; gap: 12px; }
+        .video-header.fr { background: linear-gradient(135deg, #1565C0, #42A5F5); }
+        .video-header.web { background: linear-gradient(135deg, #263238, #455A64); }
+        
+        .video-header h2 { font-size: 1.1rem; margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .video-content { padding: 10px; background: #000; flex-grow: 1; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-wrapper video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 4px; }
+        
+        .full-width-card { grid-column: 1 / -1; max-width: 800px; margin: 20px auto 0 auto; width: 100%; }
+        
+        .nav-buttons { display: flex; justify-content: center; padding: 40px; }
+        .nav-btn { background: white; color: #1B5E20; border: 2px solid #1B5E20; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; cursor: pointer; }
+        .nav-btn:hover { background: #1B5E20; color: white; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(27, 94, 32, 0.3); }
+        
+        footer { margin-top: auto; background: linear-gradient(90deg, #1B5E20, #004D40); color: white; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fas fa-leaf"></i> Smart Trash</div>
+    </header>
+
+    <div class="main-container">
+        <section class="hero">
+            <h1>Videos del Proyecto</h1>
+            <p>Visualiza el material audiovisual en inglés, francés y la explicación técnica.</p>
+        </section>
+
+        <section class="videos-container">
+            <div class="video-section">
+                <div class="video-header">
+                    <i class="fas fa-flag-usa"></i>
+                    <h2>Introducción (Inglés)</h2>
+                </div>
+                <div class="video-content">
+                    <div class="video-wrapper">
+                        <video controls><source src="introduccioninlges.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="video-section">
+                <div class="video-header fr">
+                    <i class="fas fa-flag"></i>
+                    <h2>Introducción (Francés)</h2>
+                </div>
+                <div class="video-content">
+                    <div class="video-wrapper">
+                        <video controls><source src="introduccionfrances.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="video-section">
+                <div class="video-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h2>Conclusiones (Inglés)</h2>
+                </div>
+                <div class="video-content">
+                    <div class="video-wrapper">
+                        <video controls><source src="conclusiones ingles.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="video-section">
+                <div class="video-header fr">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h2>Conclusiones (Francés)</h2>
+                </div>
+                <div class="video-content">
+                    <div class="video-wrapper">
+                        <video controls><source src="conclusionfrances.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </div>
+            <div class="video-section full-width-card">
+                <div class="video-header web">
+                    <i class="fas fa-laptop-code"></i>
+                    <h2>Explicación de la Página Web</h2>
+                </div>
+                <div class="video-content">
+                    <div class="video-wrapper">
+                        <video controls><source src="explicacion.mp4" type="video/mp4"></video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="nav-buttons">
+            <a href="menu.html" class="nav-btn" onmouseenter="playTone(400, 'sine')" onclick="playTone(500, 'triangle')">
+                <i class="fas fa-arrow-left"></i> Volver al Menú
+            </a>
+        </div>
+    </div>
+
+    <footer><p>© 2025 Smart Trash. Tecnología al servicio del planeta.</p></footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+    </script>
+</body>
+</html>

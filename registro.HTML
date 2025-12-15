@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Smart Trash</title>
+    <link rel="icon" href="logPA.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f4f9f4; font-family: 'Poppins', sans-serif; display: flex; flex-direction: column; min-height: 100vh; margin: 0; }
+        
+        .header { background: linear-gradient(90deg, #1B5E20, #004D40); padding: 15px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: flex; justify-content: space-between; align-items: center; }
+        .logo-text { font-size: 1.4rem; font-weight: 800; color: white; letter-spacing: 1px; }
+        .nav-link { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-link:hover { color: white; }
+
+        main { flex: 1; padding: 40px 20px; display: flex; justify-content: center; }
+
+        .form-container {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); width: 100%; max-width: 800px;
+        }
+
+        .form-title { color: #1B5E20; text-align: center; margin-bottom: 10px; font-size: 2rem; font-weight: 800; }
+        .form-subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+
+        .section-title { color: #2E7D32; border-bottom: 2px solid #E8F5E9; padding-bottom: 10px; margin: 25px 0 15px 0; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; color: #444; font-weight: 600; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; box-sizing: border-box; transition: 0.3s; font-family: 'Poppins', sans-serif; }
+        input:focus { outline: none; border-color: #4CAF50; background-color: #f9fff9; }
+
+        .btn-submit {
+            width: 100%; padding: 16px; background: linear-gradient(135deg, #1B5E20, #2E7D32);
+            color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; transition: 0.3s; margin-top: 30px; box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3); }
+
+        footer { background: linear-gradient(90deg, #1B5E20, #004D40); color: white; text-align: center; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fas fa-leaf"></i> Smart Trash</div>
+        <nav><a href="login.html" class="nav-link">Volver a Login</a></nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h2 class="form-title">Registro de Usuario</h2>
+            <p class="form-subtitle">Únete a la comunidad Smart Trash</p>
+            
+            <form id="registroForm">
+                
+                <h4 class="section-title"><i class="far fa-id-card"></i> Datos Personales</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Primer Nombre *</label>
+                        <input type="text" id="reg-nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Segundo Nombre (Opcional)</label>
+                        <input type="text" id="reg-segundo-nombre">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Apellido Paterno *</label>
+                        <input type="text" id="reg-paterno" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido Materno *</label>
+                        <input type="text" id="reg-materno" required>
+                    </div>
+                </div>
+
+                <h4 class="section-title"><i class="fas fa-map-marker-alt"></i> Dirección</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Estado *</label>
+                        <input type="text" id="reg-estado" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Delegación / Municipio *</label>
+                        <input type="text" id="reg-delegacion" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>C.P. *</label>
+                        <input type="number" id="reg-cp" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Colonia *</label>
+                        <input type="text" id="reg-colonia" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Calle *</label>
+                    <input type="text" id="reg-calle" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>No. Exterior *</label>
+                        <input type="text" id="reg-ext" required>
+                    </div>
+                    <div class="form-group">
+                        <label>No. Interior</label>
+                        <input type="text" id="reg-int">
+                    </div>
+                </div>
+
+                <h4 class="section-title"><i class="fas fa-shield-alt"></i> Cuenta y Seguridad</h4>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="color: #2E7D32;">Crear Nombre de Usuario *</label>
+                        <input type="text" id="reg-apodo" required placeholder="Ej: EcoWarrior2025" style="border-color:#A5D6A7; background:#F1F8E9;">
+                    </div>
+                    <div class="form-group">
+                        <label>Celular *</label>
+                        <input type="tel" id="reg-cel" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico *</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña *</label>
+                    <input type="password" id="reg-pass" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn-submit" onmouseenter="playTone(400, 'sine')" onclick="playTone(600, 'triangle')">
+                    Registrarme <i class="fas fa-check-circle"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer><p>© 2025 Smart Trash. Tecnología al servicio del planeta.</p></footer>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('reg-nombre').value,
+                segundo_nombre: document.getElementById('reg-segundo-nombre').value,
+                paterno: document.getElementById('reg-paterno').value,
+                materno: document.getElementById('reg-materno').value,
+                estado: document.getElementById('reg-estado').value,
+                delegacion: document.getElementById('reg-delegacion').value,
+                cp: document.getElementById('reg-cp').value,
+                colonia: document.getElementById('reg-colonia').value,
+                calle: document.getElementById('reg-calle').value,
+                ext: document.getElementById('reg-ext').value,
+                int: document.getElementById('reg-int').value,
+                apodo: document.getElementById('reg-apodo').value,
+                cel: document.getElementById('reg-cel').value,
+                email: document.getElementById('reg-email').value,
+                password: document.getElementById('reg-pass').value
+            };
+
+            fetch('http://localhost:3000/registro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.message === 'Usuario registrado exitosamente') {
+                    alert("¡Registro exitoso! Ahora inicia sesión con tu usuario: " + data.apodo);
+                    window.location.href = "login.html";
+                } else {
+                    alert("Error: " + result.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>
